@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /licenses/{key} {
+      // The desktop software reads only its own licence by key (no login).
+      allow get: if true;
+      // Only signed-in admins can list, create, change or delete licences.
+      allow list, create, update, delete: if request.auth != null;
+    }
+  }
+}

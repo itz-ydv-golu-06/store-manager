@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- setup prompt shown when firebase-config.js is still empty -->
+<div id="setupView" class="center hidden">
+  <div class="card narrow">
+    <h1>Firebase is not set up yet</h1>
+    <p class="muted">Open <code>docs/firebase-config.js</code> and paste your Firebase web app config.
+      Then upload this folder to GitHub Pages. See <code>docs/README.md</code> for the steps.</p>
+  </div>
+</div>
+
+<!-- login -->
+<div id="loginView" class="center hidden">
+  <form id="loginForm" class="card narrow">
+    <div class="brand">LICENCE MANAGER</div>
+    <h1>Admin sign in</h1>
+    <p class="muted">Sign in to manage software licences for your companies.</p>
+    <label>Email
+      <input id="email" type="email" required autocomplete="username">
+    </label>
+    <label>Password
+      <input id="password" type="password" required autocomplete="current-password">
+    </label>
+    <p id="loginErr" class="err"></p>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+</div>
+
+<!-- main app -->
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="brand">LICENCE MANAGER</div>
+    <div class="user">
+      <span id="userEmail" class="muted"></span>
+      <button id="logoutBtn" class="btn ghost small" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><span class="stat-label">Total</span><strong id="statTotal">0</strong></div>
+      <div class="stat ok"><span class="stat-label">Active</span><strong id="statActive">0</strong></div>
+      <div class="stat warn"><span class="stat-label">Expiring in 7 days</span><strong id="statSoon">0</strong></div>
+      <div class="stat bad"><span class="stat-label">Expired / revoked</span><strong id="statDead">0</strong></div>
+    </section>
+
+    <section class="layout">
+      <form id="createForm" class="card side-card" autocomplete="off">
+        <h2>New licence</h2>
+        <label>Company name
+          <input id="cCompany" type="text" required maxlength="120" placeholder="e.g. Maan Palace Hotel">
+        </label>
+        <label>Active until
+          <input id="cExpiry" type="date" required>
+        </label>
+        <label>Notes
+          <input id="cNotes" type="text" maxlength="300" placeholder="Optional">
+        </label>
+        <button class="btn primary" type="submit">Create licence</button>
+        <p id="createMsg" class="msg"></p>
+        <p class="hint">A licence key is created automatically. Give the key to the company to activate the software.</p>
+      </form>
+
+      <div class="card">
+        <div class="table-head">
+          <h2>Licences</h2>
+          <input id="search" type="search" placeholder="Search company or key">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Licence key</th>
+                <th>Valid until</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="emptyMsg" class="muted empty hidden">No licences yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- edit modal -->
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+  <form id="editForm" class="card modal-card">
+    <h2>Edit licence</h2>
+    <p class="muted">Key: <code id="eKey"></code></p>
+    <label>Company name
+      <input id="eCompany" type="text" required maxlength="120">
+    </label>
+    <label>Active until
+      <input id="eExpiry" type="date" required>
+    </label>
+    <label>Notes
+      <input id="eNotes" type="text" maxlength="300">
+    </label>
+    <label class="check">
+      <input id="eActive" type="checkbox"> Licence is active (uncheck to revoke)
+    </label>
+    <p id="editErr" class="err"></p>
+    <div class="modal-actions">
+      <button class="btn primary" type="submit">Save</button>
+      <button class="btn ghost" type="button" id="editCancel">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
