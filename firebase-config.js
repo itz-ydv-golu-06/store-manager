@@ -1,11 +1,9 @@
-// Firebase web app settings.
-// Firebase Console > Project settings (gear) > Your apps > Web app > SDK setup > Config.
-// Copy the values here. Also copy apiKey and projectId into src/License.cs.
+// Firebase web app settings from Firebase Console > Project settings > Your apps > Web app.
 window.FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyC6vCsevJnC2bCN7iI_SkcjrAMgj8QL3o0",
   authDomain: "store-manager-ea96e.firebaseapp.com",
   projectId: "store-manager-ea96e",
-  storageBucket: "store-manager-ea96e.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:xxxxxxxxxxxxxxxx"
+  storageBucket: "store-manager-ea96e.firebasestorage.app",
+  messagingSenderId: "1067857669230",
+  appId: "1:1067857669230:web:01ddfcf18adc02cde20a7f"
 };
