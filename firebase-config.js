@@ -3,9 +3,9 @@
 // Copy the values here. Also copy apiKey and projectId into src/License.cs.
 window.FIREBASE_CONFIG = {
   apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  authDomain: "store-manager-ea96e.firebaseapp.com",
+  projectId: "store-manager-ea96e",
+  storageBucket: "store-manager-ea96e.appspot.com",
   messagingSenderId: "000000000000",
   appId: "1:000000000000:web:xxxxxxxxxxxxxxxx"
 };
