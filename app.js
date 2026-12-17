@@ -136,6 +136,15 @@
   }
 
   // ------------------------------------------------------------ create
+  $("genCode").addEventListener("click", function () {
+    $("cCode").value = newKey();
+    $("cCode").focus();
+  });
+
+  function cleanCode(value) {
+    return String(value || "").trim().toUpperCase();
+  }
+
   $("createForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var msg = $("createMsg");
@@ -143,29 +152,41 @@
     msg.textContent = "";
 
     var company = $("cCompany").value.trim();
+    var code = cleanCode($("cCode").value);
+    $("cCode").value = code;
     var expiryVal = $("cExpiry").value;
     var notes = $("cNotes").value.trim();
     if (!company) { msg.classList.add("bad"); msg.textContent = "Enter the company name."; return; }
+    if (!/^[A-Z0-9][A-Z0-9-]{2,31}$/.test(code)) {
+      msg.classList.add("bad"); msg.textContent = "Company code must be 3 to 32 letters, numbers or hyphens."; return;
+    }
     if (!expiryVal) { msg.classList.add("bad"); msg.textContent = "Choose the expiry date."; return; }
 
-    var key = newKey();
     var now = new Date().toISOString();
     var btn = e.target.querySelector("button[type=submit]");
     btn.disabled = true;
-    col.doc(key).set({
-      company: company,
-      active: true,
-      expiresAt: dateToIso(expiryVal),
-      notes: notes,
-      createdAt: now,
-      updatedAt: now
-    }).then(function () {
-      $("cCompany").value = "";
-      $("cNotes").value = "";
-      $("cExpiry").value = "";
-      msg.className = "msg ok";
-      msg.textContent = "Licence created. Key: " + key;
-      copyText(key);
+    col.doc(code).get().then(function (snap) {
+      if (snap.exists) {
+        msg.className = "msg bad";
+        msg.textContent = "Company code " + code + " already exists. Use another code.";
+        return;
+      }
+      return col.doc(code).set({
+        company: company,
+        active: true,
+        expiresAt: dateToIso(expiryVal),
+        notes: notes,
+        createdAt: now,
+        updatedAt: now
+      }).then(function () {
+        $("cCompany").value = "";
+        $("cCode").value = "";
+        $("cNotes").value = "";
+        $("cExpiry").value = "";
+        msg.className = "msg ok";
+        msg.textContent = "Licence created. Company code: " + code;
+        copyText(code);
+      });
     }).catch(function (err) {
       msg.className = "msg bad";
       msg.textContent = "Could not save: " + err.message;

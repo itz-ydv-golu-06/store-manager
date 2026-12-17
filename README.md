@@ -17,6 +17,10 @@ The desktop software (`MaanPalaceStore.exe`) checks its licence here.
 
 ## 2. Fill the settings
 
+The company code is the primary key of each licence in Firestore. Each code is one
+document in the `licenses` collection.
+
+
 1. Open `docs/firebase-config.js` and paste the config values from step 1.6.
 2. Open `src/License.cs` and set the same two values:
    ```csharp
@@ -41,9 +45,11 @@ The Firestore rules protect the data.
 ## 4. Use it
 
 1. Open the website and sign in with your admin email and password.
-2. Enter the company name and the date until which the licence is valid.
-   Click **Create licence**. The site shows a key like `MP-7KQ2-9XDA-...` and copies it.
-3. Give that key to the company. On first start the software asks for the key.
+2. Enter the company name, a company code and the date until which the licence is valid.
+   The company code is the primary key. It can be 3 to 32 letters, numbers or hyphens
+   (for example `MAAN01`). Click **Generate code** to get a random code like `MP-7KQ2-...`.
+   Click **Create licence**. The site shows the code and copies it.
+3. Give that company code to the company. On first start the software asks for the company code.
 4. On every start, when internet is available, the software reads the licence from
    Firestore and saves the expiry date in `%LOCALAPPDATA%\StoreManager\licence.ini`.
 5. Without internet the software uses the saved expiry date.

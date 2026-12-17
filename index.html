@@ -58,6 +58,10 @@
         <label>Company name
           <input id="cCompany" type="text" required maxlength="120" placeholder="e.g. Maan Palace Hotel">
         </label>
+        <label>Company code
+          <input id="cCode" type="text" required maxlength="32" placeholder="e.g. MAAN01" pattern="[A-Za-z0-9][A-Za-z0-9-]{2,31}" title="3 to 32 letters, numbers or hyphens" autocomplete="off">
+        </label>
+        <button class="btn ghost small" type="button" id="genCode" style="margin:-6px 0 12px">Generate code</button>
         <label>Active until
           <input id="cExpiry" type="date" required>
         </label>
@@ -66,20 +70,20 @@
         </label>
         <button class="btn primary" type="submit">Create licence</button>
         <p id="createMsg" class="msg"></p>
-        <p class="hint">A licence key is created automatically. Give the key to the company to activate the software.</p>
+        <p class="hint">The company code is the primary key. Give it to the company. The software asks for it on first start.</p>
       </form>
 
       <div class="card">
         <div class="table-head">
           <h2>Licences</h2>
-          <input id="search" type="search" placeholder="Search company or key">
+          <input id="search" type="search" placeholder="Search company or code">
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Company</th>
-                <th>Licence key</th>
+                <th>Company code</th>
                 <th>Valid until</th>
                 <th>Status</th>
                 <th>Actions</th>
@@ -98,7 +102,7 @@
 <div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
   <form id="editForm" class="card modal-card">
     <h2>Edit licence</h2>
-    <p class="muted">Key: <code id="eKey"></code></p>
+    <p class="muted">Company code: <code id="eKey"></code></p>
     <label>Company name
       <input id="eCompany" type="text" required maxlength="120">
     </label>
